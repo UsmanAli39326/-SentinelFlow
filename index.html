@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SentinelFlow Threat Hunter</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <meta
+      name="description"
+      content="Autonomous cybersecurity threat hunter with detection, triage, investigation, mitigation, and SOC reporting agents."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Workspace">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">SF</div>
+          <div>
+            <strong>SentinelFlow</strong>
+            <span>Autonomous Threat Hunter</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Primary">
+          <button class="nav-item active" data-target="overview" type="button">
+            <span class="nav-icon" aria-hidden="true">01</span>
+            Overview
+          </button>
+          <button class="nav-item" data-target="hunt" type="button">
+            <span class="nav-icon" aria-hidden="true">02</span>
+            Hunt Console
+          </button>
+          <button class="nav-item" data-target="investigation" type="button">
+            <span class="nav-icon" aria-hidden="true">03</span>
+            Investigation
+          </button>
+          <button class="nav-item" data-target="mitigation" type="button">
+            <span class="nav-icon" aria-hidden="true">04</span>
+            Mitigation
+          </button>
+          <button class="nav-item" data-target="reporting" type="button">
+            <span class="nav-icon" aria-hidden="true">05</span>
+            SOC Report
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-dot"></span>
+          <span>Demo intelligence online</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Detection -> Triage -> Investigation -> Mitigation -> Reporting</p>
+            <h1>Autonomous Cybersecurity Threat Hunter</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="secondary-button compact-button" id="copyReportBtn" type="button">Copy</button>
+            <button class="primary-button" id="runHuntBtn" type="button">Run Hunt</button>
+          </div>
+        </header>
+
+        <section class="agent-strip" aria-label="Agent status">
+          <article class="agent active" data-agent="detect">
+            <span>Detection</span>
+            <strong>Monitoring logs</strong>
+          </article>
+          <article class="agent" data-agent="triage">
+            <span>Triage</span>
+            <strong>Prioritizing alerts</strong>
+          </article>
+          <article class="agent" data-agent="investigate">
+            <span>Investigation</span>
+            <strong>Tracing path</strong>
+          </article>
+          <article class="agent" data-agent="mitigate">
+            <span>Mitigation</span>
+            <strong>Proposing fixes</strong>
+          </article>
+          <article class="agent" data-agent="report">
+            <span>Reporting</span>
+            <strong>Notifying SOC</strong>
+          </article>
+        </section>
+
+        <section class="view active" id="overview">
+          <div class="metric-grid">
+            <article class="metric">
+              <span>Open Alerts</span>
+              <strong id="metricAlerts">0</strong>
+              <small id="metricAlertsDelta">Awaiting hunt</small>
+            </article>
+            <article class="metric">
+              <span>Critical Score</span>
+              <strong id="metricRisk">0</strong>
+              <small>Weighted triage priority</small>
+            </article>
+            <article class="metric">
+              <span>Impacted Assets</span>
+              <strong id="metricAssets">0</strong>
+              <small>Hosts and identities</small>
+            </article>
+            <article class="metric">
+              <span>ATT&CK Tactics</span>
+              <strong id="metricTactics">0</strong>
+              <small>Mapped techniques</small>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <section class="panel visual-panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Live Attack Path</p>
+                  <h2>Campaign Graph</h2>
+                </div>
+                <span class="pill" id="campaignPill">No campaign</span>
+              </div>
+              <canvas id="attackCanvas" width="900" height="430" aria-label="Attack path visualization"></canvas>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Priority Queue</p>
+                  <h2>Top Alerts</h2>
+                </div>
+                <span class="pill warm" id="queuePill">0 queued</span>
+              </div>
+              <div class="alert-list" id="alertList"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="hunt">
+          <div class="hunt-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">SIEM Stream</p>
+                  <h2>Log Intake</h2>
+                </div>
+                <div class="segmented" role="group" aria-label="Log source">
+                  <button class="segment active" data-log-mode="seed" type="button">Sample</button>
+                  <button class="segment" data-log-mode="custom" type="button">Custom</button>
+                </div>
+              </div>
+              <textarea id="logInput" spellcheck="false"></textarea>
+              <div class="control-row">
+                <button class="secondary-button" id="loadSampleBtn" type="button">Load Sample</button>
+                <button class="primary-button" id="analyzeBtn" type="button">Analyze Logs</button>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Threat Intel</p>
+                  <h2>Enrichment Sources</h2>
+                </div>
+                <span class="pill success">Ready</span>
+              </div>
+              <div class="intel-grid">
+                <label class="toggle-row">
+                  <input type="checkbox" checked />
+                  <span>MITRE ATT&CK</span>
+                  <strong>Technique mapping</strong>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" checked />
+                  <span>VirusTotal</span>
+                  <strong>Hash and IP reputation</strong>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" checked />
+                  <span>Shodan</span>
+                  <strong>Exposure context</strong>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" checked />
+                  <span>AlienVault OTX</span>
+                  <strong>Pulse correlation</strong>
+                </label>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="investigation">
+          <div class="investigation-layout">
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Investigation Agent</p>
+                  <h2>Attack Timeline</h2>
+                </div>
+                <span class="pill danger" id="timelinePill">Idle</span>
+              </div>
+              <ol class="timeline" id="timeline"></ol>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <p class="eyebrow">Evidence</p>
+                  <h2>Indicators</h2>
+                </div>
+              </div>
+              <div class="indicator-table" id="indicatorTable"></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="mitigation">
+          <section class="panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Mitigation Agent</p>
+                <h2>Recommended Response Plan</h2>
+              </div>
+              <button class="secondary-button" id="markDoneBtn" type="button">Mark Contained</button>
+            </div>
+            <div class="mitigation-list" id="mitigationList"></div>
+          </section>
+        </section>
+
+        <section class="view" id="reporting">
+          <section class="panel report-panel">
+            <div class="panel-header">
+              <div>
+                <p class="eyebrow">Reporting Agent</p>
+                <h2>SOC Notification</h2>
+              </div>
+              <button class="secondary-button" id="downloadReportBtn" type="button">Download</button>
+            </div>
+            <pre id="reportOutput"></pre>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
